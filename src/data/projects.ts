@@ -29,6 +29,7 @@ export interface Project {
   /** A wide detail crop shown beneath the screenshots, with its caption. */
   highlight?: ProjectImage & { caption: string };
   visualType:
+    | "origin"
     | "xray"
     | "spendsense"
     | "fairfare"
@@ -43,8 +44,43 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: "xray-portfolio",
+    id: "origin",
     number: "01",
+    title: "ORIGIN",
+    category: "Work / Website / Liquid Glass",
+    tagline: "Youth entrepreneurship and innovation network",
+    overview:
+      "The website of ORIGIN, a youth entrepreneurship and innovation network for school students, where I’m the Technology and Media Executive. I redesigned it in Apple’s Liquid Glass style, with glass that bends the page behind it, connected its forms to a Google Sheet, and launched it on Vercel.",
+    impact:
+      "Live on Vercel with a strict Content Security Policy. Enquiries and intern applications go to a Google Sheet through an Apps Script webhook that checks every entry, limits floods and emails an alert for each new one.",
+    facts: [
+      { label: "Role", value: "Technology & Media Exec." },
+      { label: "Since", value: "Dec 2026" },
+      { label: "Status", value: "Live" },
+    ],
+    technologies: ["JavaScript", "React", "Vite", "Tailwind CSS", "Framer Motion", "Google Apps Script", "Vercel"],
+    features: [
+      "Liquid Glass navigation and sheets whose rims bend and colour-split the page behind them, with SVG displacement maps",
+      "A navigation bar that turns from dark glass to light glass over white sections",
+      "Enquiry and intern-application forms saved to Google Sheets, with validation, rate limits and email alerts",
+      "A hiring page for four intern roles, usable by keyboard and screen reader, and Reduce Motion aware",
+    ],
+    images: [
+      {
+        src: "/images/origin/home.jpg",
+        alt: "ORIGIN's home page: the pixel ORIGIN wordmark and “Youth entrepreneurship and innovation network”, under a Liquid Glass navigation bar, over a photo of students at laptops",
+        width: 1600,
+        height: 900,
+        label: "Home",
+      },
+    ],
+    demo: "https://origin-web-iota.vercel.app",
+    repoPrivate: true,
+    visualType: "origin",
+  },
+  {
+    id: "xray-portfolio",
+    number: "02",
     title: "X-RAY PORTFOLIO",
     category: "Main Portfolio / WebGL / Fluid Simulation",
     tagline: "My main portfolio",
@@ -73,7 +109,7 @@ export const projects: Project[] = [
   },
   {
     id: "spendsense",
-    number: "02",
+    number: "03",
     title: "SPENDSENSE",
     category: "Full-Stack / Personal Finance / AI Assistant",
     tagline: "Your money. Your language. Your control.",
@@ -120,7 +156,7 @@ export const projects: Project[] = [
   },
   {
     id: "fairfare",
-    number: "03",
+    number: "04",
     title: "FAIRFARE",
     category: "Web App / Flight Metasearch / Collaboration",
     tagline: "Every fare itemised, every seller ranked twice",
@@ -155,7 +191,7 @@ export const projects: Project[] = [
   },
   {
     id: "unfold",
-    number: "04",
+    number: "05",
     title: "UNFOLD",
     category: "Native iOS App / Apple Intelligence",
     tagline: "A learning arcade for iPhone Duo",
@@ -183,7 +219,7 @@ export const projects: Project[] = [
   },
   {
     id: "programmer-corner",
-    number: "05",
+    number: "06",
     title: "PROGRAMMER CORNER",
     category: "Native iOS App / Learning",
     tagline: "A SwiftUI app for learning Swift",
@@ -211,7 +247,7 @@ export const projects: Project[] = [
   },
   {
     id: "happynest-clinic",
-    number: "06",
+    number: "07",
     title: "HAPPYNEST CLINIC",
     category: "Full-Stack Web App / Healthcare",
     tagline: "Pediatric Clinic Booking & Patient Management System",
@@ -249,7 +285,7 @@ export const projects: Project[] = [
   },
   {
     id: "skilltrace",
-    number: "07",
+    number: "08",
     title: "SKILLTRACE",
     category: "GovTech / Full-Stack / Data Integrity",
     tagline: "Skilling-outcomes tracking for government training programmes",
@@ -311,7 +347,7 @@ export const projects: Project[] = [
   },
   {
     id: "star-portfolio",
-    number: "08",
+    number: "09",
     title: "STAR PORTFOLIO",
     category: "Portfolio / WebGL / Motion Design",
     tagline: "A star-guided scroll portfolio",
@@ -339,7 +375,7 @@ export const projects: Project[] = [
   },
   {
     id: "modern-portfolio",
-    number: "09",
+    number: "10",
     title: "3D MODEL PORTFOLIO",
     category: "Portfolio / 3D Web / Motion Design",
     tagline: "This site — my first portfolio",
@@ -377,7 +413,7 @@ export const projects: Project[] = [
   },
   {
     id: "oil-grader",
-    number: "10",
+    number: "11",
     title: "OIL GRADER",
     category: "IoT / ESP32 / Team Project",
     tagline: "Used cooking oil, graded in 30 seconds",
