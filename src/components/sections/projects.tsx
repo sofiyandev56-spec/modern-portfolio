@@ -238,7 +238,7 @@ function ProjectSliderCard({
               {project.repoPrivate && (
                 <span
                   className="p-2 text-fg-muted cursor-help"
-                  title="Client project repository is private"
+                  title="This repository is private"
                 >
                   <Lock size={15} />
                 </span>
@@ -506,8 +506,6 @@ export function Projects() {
     lastX.current = e.clientX;
     currentDragDelta.current = 0;
     velocity.current = 0;
-
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
@@ -516,6 +514,13 @@ export function Projects() {
     velocity.current = delta;
     lastX.current = e.clientX;
     currentDragDelta.current = e.clientX - startX.current;
+
+    // Capture only once this is a drag. Capturing on press would send the click
+    // to the track, so the card's button and links would never get it.
+    const track = e.currentTarget as HTMLElement;
+    if (Math.abs(currentDragDelta.current) > 5 && !track.hasPointerCapture(e.pointerId)) {
+      track.setPointerCapture(e.pointerId);
+    }
   };
 
   const handlePointerUp = (e: React.PointerEvent) => {
