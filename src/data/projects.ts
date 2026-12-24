@@ -33,8 +33,7 @@ export interface Project {
     | "xray"
     | "spendsense"
     | "fairfare"
-    | "unfold"
-    | "programmer-corner"
+    | "ios-development"
     | "happynest"
     | "skilltrace"
     | "star"
@@ -44,13 +43,7 @@ export interface Project {
     | "drivelab"
     | "orion"
     | "touchbar"
-    | "liquid-glass-skill"
-    | "rto-simulator"
-    | "professor"
-    | "shaikh-os"
-    | "comeback-arc"
-    | "campus-wifi"
-    | "student-portfolios";
+    | "liquid-glass-skill";
 }
 
 export const projects: Project[] = [
@@ -368,64 +361,49 @@ export const projects: Project[] = [
     visualType: "touchbar",
   },
   {
-    id: "unfold",
+    id: "ios-development",
     number: "09",
-    title: "UNFOLD",
-    category: "Native iOS App / Apple Intelligence",
-    tagline: "A learning arcade for iPhone Duo",
+    title: "IOS DEVELOPMENT",
+    category: "Native iOS Apps / Swift",
+    tagline: "Two iPhone apps built in Swift",
     overview:
-      "A learning arcade for Swift and Apple frameworks on iPhone Duo. Its four games use the hinge as the controller, and an on-device Apple Intelligence coach answers from the app's own lessons.",
+      "Two native iPhone apps that teach Swift, built in Swift and SwiftUI. Unfold is a learning arcade whose four games use iPhone Duo’s hinge as the controller, with an on-device Apple Intelligence coach. Programmer Corner has 52 lessons, 8 mini-games, XP and badges, designed with Liquid Glass.",
     impact:
-      "The games read the hinge through iOS 27.1's onHingeChange and reservedRegions APIs, and the coach runs on device with FoundationModels, grounded in the app's own curriculum.",
+      "Unfold reads the hinge through iOS 27.1's onHingeChange and reservedRegions APIs, and its coach runs on device with FoundationModels, grounded in the app's own curriculum. Programmer Corner saves progress, XP and badges on device.",
     facts: [
-      { label: "Type", value: "Native iOS app" },
-      { label: "Platform", value: "iPhone Duo" },
+      { label: "Type", value: "Two native iOS apps" },
+      { label: "Platform", value: "iPhone, iPhone Duo" },
       { label: "Year", value: "2026" },
     ],
     technologies: ["Swift", "SwiftUI", "FoundationModels", "Liquid Glass", "Xcode"],
+    features: [
+      "Unfold: four games played with iPhone Duo’s hinge",
+      "Unfold: an Apple Intelligence coach that answers from the app’s own lessons",
+      "Programmer Corner: 52 lessons across 8 topics, with code samples in each",
+      "Programmer Corner: 8 mini-games, XP, levels and badges, with VoiceOver and Reduce Motion support",
+    ],
     images: [
       {
         src: "/images/unfold/arcade.webp",
         alt: "Unfold's Arcade on iPhone Duo's inner display: today's game, Swift Sprint, with a Liquid Glass sidebar",
         width: 1600,
         height: 1126,
-        label: "Arcade",
+        label: "Unfold",
       },
     ],
-    github: "https://github.com/sofiyandev56-spec/Unfold",
-    visualType: "unfold",
-  },
-  {
-    id: "programmer-corner",
-    number: "10",
-    title: "PROGRAMMER CORNER",
-    category: "Native iOS App / Learning",
-    tagline: "A SwiftUI app for learning Swift",
-    overview:
-      "A SwiftUI app for learning Swift: 52 lessons across 8 topics, 8 mini-games, and XP, levels and badges. Designed with Liquid Glass, with VoiceOver and Reduce Motion support.",
-    impact:
-      "Every lesson carries code samples, and progress, XP and badges are saved on device. The Liquid Glass interface uses zoom transitions and haptics.",
-    facts: [
-      { label: "Type", value: "Native iOS app" },
-      { label: "Platform", value: "iPhone" },
-      { label: "Year", value: "2026" },
-    ],
-    technologies: ["Swift", "SwiftUI", "Liquid Glass", "Xcode"],
-    images: [
-      {
-        src: "/images/programmer-corner/blueprint.jpg",
-        alt: "Blueprint drawing of Programmer Corner: a phone with a lesson list, an XP bar and a badge",
-        width: 1600,
-        height: 900,
-        label: "Blueprint",
-      },
-    ],
-    github: "https://github.com/sofiyandev56-spec/iOS-Development-Workshop",
-    visualType: "programmer-corner",
+    highlight: {
+      src: "/images/programmer-corner/blueprint.jpg",
+      alt: "Blueprint drawing of Programmer Corner: a phone with a lesson list, an XP bar and a badge",
+      width: 1600,
+      height: 900,
+      caption: "Programmer Corner: lessons, an XP bar and badges, drawn as a blueprint.",
+    },
+    github: "https://github.com/sofiyandev56-spec?tab=repositories&language=swift",
+    visualType: "ios-development",
   },
   {
     id: "liquid-glass-skill",
-    number: "11",
+    number: "10",
     title: "LIQUID GLASS SKILL",
     category: "Open Source / Design System / AI Agents",
     tagline: "Teaches AI agents to design in Liquid Glass",
@@ -466,7 +444,7 @@ export const projects: Project[] = [
   },
   {
     id: "happynest-clinic",
-    number: "12",
+    number: "11",
     title: "HAPPYNEST CLINIC",
     category: "Full-Stack Web App / Healthcare",
     tagline: "Pediatric Clinic Booking & Patient Management System",
@@ -504,7 +482,7 @@ export const projects: Project[] = [
   },
   {
     id: "skilltrace",
-    number: "13",
+    number: "12",
     title: "SKILLTRACE",
     category: "GovTech / Full-Stack / Data Integrity",
     tagline: "Skilling-outcomes tracking for government training programmes",
@@ -565,211 +543,8 @@ export const projects: Project[] = [
     visualType: "skilltrace",
   },
   {
-    id: "rto-simulator",
-    number: "14",
-    title: "RTO TRACK SIMULATOR",
-    category: "3D Simulator / Vehicle Physics",
-    tagline: "The Gujarat driving test on a physics engine",
-    overview:
-      "A second simulator of the Gujarat driving test, this time on a full physics engine. Rapier drives the chassis and suspension of three automatic cars, the cockpit has three live mirrors, and a rule engine marks each exam run pass or fail. Unofficial.",
-    impact:
-      "Each car has its own mass, wheelbase, turning circle and centre of gravity, with published figures and engineering estimates labelled apart. An exam run ends in a report that lists each mistake with its time. It is unofficial and made for practice.",
-    facts: [
-      { label: "Role", value: "Solo Build" },
-      { label: "Physics", value: "Rapier 3D" },
-      { label: "Status", value: "On GitHub" },
-    ],
-    technologies: [
-      "TypeScript",
-      "React",
-      "Three.js",
-      "React Three Fiber",
-      "Rapier",
-      "Zustand",
-      "Tailwind CSS",
-      "Vitest",
-    ],
-    features: [
-      "Rigid-body chassis with ray-cast suspension and Ackermann steering",
-      "Six stations, from the entry gate through the slope, parking, figure 8 and reverse S to the exit",
-      "Three mirrors rendered live, an instrument cluster and a moving gear lever",
-      "Tests that drive the physics without a screen",
-    ],
-    images: [
-      {
-        src: "/images/rto-simulator/cockpit.jpg",
-        alt: "The simulator’s cockpit view: steering wheel, live instruments and mirrors, with coaching for the first station",
-        width: 1600,
-        height: 900,
-        label: "Cockpit",
-      },
-    ],
-    github: "https://github.com/sofiyandev56-spec/gujarat-rto-adtt-simulator",
-    visualType: "rto-simulator",
-  },
-  {
-    id: "professor",
-    number: "15",
-    title: "PROFESSOR",
-    category: "AI Web App / Planning / Prototype",
-    tagline: "An AI strategist that attacks its own plan",
-    overview:
-      "An AI planner that interviews you about a goal, drafts a plan in phases, attacks its own plan, fixes the weak points, and writes a fallback for the steps that can fail. It runs on the open-weight gpt-oss-120b, held to strict JSON schemas.",
-    impact:
-      "Each stage is one model call that must return an exact shape, so the interface never has to guess at the answer. When something goes wrong in real life, you file a field report and it re-plans around what happened. It runs locally with a free API key.",
-    facts: [
-      { label: "Role", value: "Solo Build" },
-      { label: "Model", value: "gpt-oss-120b" },
-      { label: "Status", value: "Prototype" },
-    ],
-    technologies: [
-      "TypeScript",
-      "React",
-      "Vite",
-      "Tailwind CSS",
-      "Zod",
-      "NVIDIA API",
-    ],
-    features: [
-      "Five stages: interview, draft, critique, revise and re-plan",
-      "The model’s reasoning streamed to the screen while it works",
-      "Strict JSON Schema output, checked with schemas shared by the server and the interface",
-      "Works with any OpenAI-compatible model, including one on your own computer",
-    ],
-    images: [
-      {
-        src: "/images/professor/plan.jpg",
-        alt: "Professor’s example plan, “Operation Lisbon”, with tabs for the operation, opposition, risks and field reports",
-        width: 1600,
-        height: 900,
-        label: "Example plan",
-      },
-    ],
-    repoPrivate: true,
-    visualType: "professor",
-  },
-  {
-    id: "shaikh-os",
-    number: "16",
-    title: "SHAIKH OS",
-    category: "Android App / Security / Prototype",
-    tagline: "A second, locked space on one phone",
-    overview:
-      "An Android app that gives one phone a second, locked space. It sets up a separate work profile with its own apps and home screen, and pauses them behind a PIN checked with a hardware-backed key. A working prototype on a Galaxy S23 FE.",
-    impact:
-      "It began with a feasibility study of what Android really allows an app to do, and a written threat model that states what the lock does not protect against. It needs no root: Android itself keeps the two spaces apart.",
-    facts: [
-      { label: "Role", value: "Solo Build" },
-      { label: "Platform", value: "Android" },
-      { label: "Status", value: "Prototype" },
-    ],
-    technologies: [
-      "Kotlin",
-      "Jetpack Compose",
-      "Android Keystore",
-      "Work Profiles",
-    ],
-    features: [
-      "A separate Android work profile with its own apps, data and home screen",
-      "A PIN stretched 600,000 times and tied to a key that cannot leave the phone’s hardware",
-      "Growing delays after wrong tries, which survive a restart",
-      "Locks itself when the screen turns off and when the phone starts",
-    ],
-    images: [
-      {
-        src: "/images/shaikh-os/blueprint.jpg",
-        alt: "Blueprint drawing of Shaikh OS: a phone holding a second, locked space with a ring and a keypad",
-        width: 1600,
-        height: 900,
-        label: "Blueprint",
-      },
-    ],
-    github: "https://github.com/sofiyandev56-spec/Shaikh-OS",
-    visualType: "shaikh-os",
-  },
-  {
-    id: "comeback-arc",
-    number: "17",
-    title: "COMEBACK ARC",
-    category: "Android App / Productivity",
-    tagline: "A semester timetable that keeps score",
-    overview:
-      "An Android app I built to run my own semester: a timetable you tick off, a daily score, streaks, reminders, and one win and one fix to close each day. It works offline, and everything stays on the phone.",
-    impact:
-      "Key blocks count more than light ones, and a day at 70% or more keeps the streak. The plan changes with the part of the semester, from normal weeks to exams and holidays, and the app has no internet permission at all.",
-    facts: [
-      { label: "Role", value: "Solo Build" },
-      { label: "Platform", value: "Android" },
-      { label: "Year", value: "2026" },
-    ],
-    technologies: [
-      "JavaScript",
-      "HTML",
-      "CSS",
-      "Java",
-      "Android WebView",
-    ],
-    features: [
-      "Day plans for home, library, travel, exam and holiday days",
-      "A weighted daily score and a streak",
-      "Exact reminders that survive a restart",
-      "Backup and restore, with nothing leaving the phone",
-    ],
-    images: [
-      {
-        src: "/images/comeback-arc/blueprint.jpg",
-        alt: "Blueprint drawing of Comeback Arc: a phone with the day’s score, a streak and timetable blocks to tick off",
-        width: 1600,
-        height: 900,
-        label: "Blueprint",
-      },
-    ],
-    github: "https://github.com/sofiyandev56-spec/ComebackArc",
-    visualType: "comeback-arc",
-  },
-  {
-    id: "campus-wifi",
-    number: "18",
-    title: "CAMPUS WI-FI",
-    category: "Native Mac App / Networking",
-    tagline: "Says which part of the Wi-Fi is broken",
-    overview:
-      "A Mac menu bar app that says in plain language why the college Wi-Fi isn’t working: the radio, the network, the internet or the sign-in page. It uses about 16 MB of memory and next to no processor time when idle.",
-    impact:
-      "It checks when the network changes, after sleep and when the menu opens, and slows down when all is well. One click copies a report for the IT desk. It only watches and explains: it never signs in or stores a password for you.",
-    facts: [
-      { label: "Role", value: "Solo Build" },
-      { label: "Platform", value: "macOS 14+" },
-      { label: "Tests", value: "43" },
-    ],
-    technologies: [
-      "Swift 6",
-      "AppKit",
-      "CoreWLAN",
-      "Network.framework",
-      "Swift Testing",
-    ],
-    features: [
-      "Four checks: Wi-Fi radio, network, internet and sign-in page",
-      "A clear verdict with what to do next",
-      "Hints for a VPN, a weak signal or intercepted traffic",
-      "About 16 MB of memory, measured on a MacBook Air M4",
-    ],
-    images: [
-      {
-        src: "/images/campus-wifi/blueprint.jpg",
-        alt: "Blueprint drawing of Campus Wi-Fi: a menu bar panel with four checks, the last one failing",
-        width: 1600,
-        height: 900,
-        label: "Blueprint",
-      },
-    ],
-    repoPrivate: true,
-    visualType: "campus-wifi",
-  },
-  {
     id: "star-portfolio",
-    number: "19",
+    number: "13",
     title: "STAR PORTFOLIO",
     category: "Portfolio / WebGL / Motion Design",
     tagline: "A star-guided scroll portfolio",
@@ -797,7 +572,7 @@ export const projects: Project[] = [
   },
   {
     id: "modern-portfolio",
-    number: "20",
+    number: "14",
     title: "3D MODEL PORTFOLIO",
     category: "Portfolio / 3D Web / Motion Design",
     tagline: "This site — my first portfolio",
@@ -834,48 +609,8 @@ export const projects: Project[] = [
     visualType: "portfolio",
   },
   {
-    id: "student-portfolios",
-    number: "21",
-    title: "STUDENT PORTFOLIOS",
-    category: "Websites / WebGL / For Fellow Students",
-    tagline: "Six portfolios for fellow students",
-    overview:
-      "Six portfolio sites I built for fellow students at Karnavati University: five on my Star design and one on my 3D Model design, each with its owner’s own story, projects and links. All six are live.",
-    impact:
-      "Each site keeps its owner’s words, projects and links in data files, apart from the design, and runs on Vercel under its owner’s name.",
-    facts: [
-      { label: "Role", value: "Design & build" },
-      { label: "Sites", value: "6" },
-      { label: "Status", value: "Live" },
-    ],
-    technologies: [
-      "TypeScript",
-      "Next.js",
-      "React",
-      "Three.js",
-      "GSAP",
-      "Lenis",
-      "Tailwind CSS",
-    ],
-    features: [
-      "Five sites on the Star design and one on the 3D Model design",
-      "Their own projects, education and achievements on each site",
-      "The scroll-driven 3D scenes of my own sites, carried over",
-    ],
-    images: [
-      {
-        src: "/images/student-portfolios/blueprint.jpg",
-        alt: "Blueprint drawing of six small browser windows, five with a star and one with a 3D solid",
-        width: 1600,
-        height: 900,
-        label: "Blueprint",
-      },
-    ],
-    visualType: "student-portfolios",
-  },
-  {
     id: "oil-grader",
-    number: "22",
+    number: "15",
     title: "OIL GRADER",
     category: "IoT / ESP32 / Team Project",
     tagline: "Used cooking oil, graded in 30 seconds",
