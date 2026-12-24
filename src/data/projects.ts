@@ -39,7 +39,18 @@ export interface Project {
     | "skilltrace"
     | "star"
     | "portfolio"
-    | "oil-grader";
+    | "oil-grader"
+    | "lyra"
+    | "drivelab"
+    | "orion"
+    | "touchbar"
+    | "liquid-glass-skill"
+    | "rto-simulator"
+    | "professor"
+    | "shaikh-os"
+    | "comeback-arc"
+    | "campus-wifi"
+    | "student-portfolios";
 }
 
 export const projects: Project[] = [
@@ -108,8 +119,92 @@ export const projects: Project[] = [
     visualType: "xray",
   },
   {
-    id: "spendsense",
+    id: "lyra",
     number: "03",
+    title: "LYRA",
+    category: "Native Mac App / Local AI",
+    tagline: "A personal AI assistant that lives on the Mac",
+    overview:
+      "A personal AI assistant that lives on the Mac: a SwiftUI app with a background service as its brain. Its main model runs on the Mac, so mail and memory stay private. It briefs the day from Gmail, Calendar and Classroom, and asks before anything risky. In progress.",
+    impact:
+      "Every action passes one gate that decides whether to do it, tell me or ask first, and writes it to a sealed log. Text it reads in mail or on web pages is never treated as an instruction, and a kill switch stops everything until Touch ID allows it again.",
+    facts: [
+      { label: "Role", value: "Solo Build" },
+      { label: "Platform", value: "macOS" },
+      { label: "Status", value: "In progress" },
+    ],
+    technologies: [
+      "Swift",
+      "SwiftUI",
+      "TypeScript",
+      "Node.js",
+      "MCP",
+      "Local LLM",
+      "Touch ID",
+    ],
+    features: [
+      "A SwiftUI app and a background service that talk over XPC and check each other’s signature",
+      "Today: deadlines, events and mail that wants an answer, from a read-only Google skill",
+      "A web search skill that asks first if a search would repeat something private",
+      "Memory that stays on the Mac, and an approval step for each risky action",
+    ],
+    images: [
+      {
+        src: "/images/lyra/today.jpg",
+        alt: "LYRA’s Today page with sample data: the next event, what is due, the day’s calendar and mail that wants an answer",
+        width: 1600,
+        height: 900,
+        label: "Today",
+      },
+    ],
+    repoPrivate: true,
+    visualType: "lyra",
+  },
+  {
+    id: "drivelab",
+    number: "04",
+    title: "DRIVELAB",
+    category: "Web App / 3D Simulator / Three.js",
+    tagline: "Practise the Gujarat driving test in a browser",
+    overview:
+      "A free 3D simulator of Gujarat’s four-wheeler driving test, for phones and computers. Practise the hill start, parallel parking, figure 8 and reverse S in three cars, sit a 30-checkpoint exam, and replay your last 12 seconds to see why you failed. Unofficial.",
+    impact:
+      "A touched kerb ends the run, then it names the part of the car that crossed the line and replays it from above. It has a wheel and pedals on screen for phones and a guide in English and Gujarati. It is unofficial: track dimensions and scoring are approximate.",
+    facts: [
+      { label: "Role", value: "Solo Build" },
+      { label: "Stack", value: "Three.js + Vite" },
+      { label: "Status", value: "Live" },
+    ],
+    technologies: [
+      "JavaScript",
+      "Three.js",
+      "WebGL",
+      "Vite",
+      "Node Test Runner",
+      "Vercel",
+    ],
+    features: [
+      "Four exercises on one track: hill start, parallel parking, figure 8 and reverse S",
+      "Three cars, each with its own size, turning circle and cabin",
+      "Vehicle dynamics at a fixed 120 steps a second, separate from the rendering and covered by tests",
+      "Practice with live coaching, or a full exam through 30 checkpoints",
+    ],
+    images: [
+      {
+        src: "/images/drivelab/home.jpg",
+        alt: "DriveLab’s home page: “RTO Driving Test Simulator” beside a car on a cone-lined test track",
+        width: 1600,
+        height: 900,
+        label: "Home",
+      },
+    ],
+    demo: "https://gujarat-driving-lab.vercel.app",
+    github: "https://github.com/sofiyandev56-spec/gujarat-driving-lab",
+    visualType: "drivelab",
+  },
+  {
+    id: "spendsense",
+    number: "05",
     title: "SPENDSENSE",
     category: "Full-Stack / Personal Finance / AI Assistant",
     tagline: "Your money. Your language. Your control.",
@@ -156,7 +251,7 @@ export const projects: Project[] = [
   },
   {
     id: "fairfare",
-    number: "04",
+    number: "06",
     title: "FAIRFARE",
     category: "Web App / Flight Metasearch / Collaboration",
     tagline: "Every fare itemised, every seller ranked twice",
@@ -190,8 +285,91 @@ export const projects: Project[] = [
     visualType: "fairfare",
   },
   {
+    id: "orion",
+    number: "07",
+    title: "ORION",
+    category: "Full-Stack / Personal Assistant / PWA",
+    tagline: "Assignments, calendar and mail in one private place",
+    overview:
+      "A private assistant that installs like an app on Mac and Android. It brings assignments, calendar and mail from two Google accounts into one place, ranks the work by rules it can explain, and suggests study time that reaches the calendar only when I approve it.",
+    impact:
+      "I use it as a private app: only my listed accounts can sign in, Google access to mail and classes is read-only, and it cannot send mail. Its study-time blocks go to a separate calendar, so existing events are never touched.",
+    facts: [
+      { label: "Role", value: "Solo Build" },
+      { label: "Stack", value: "Next.js + Neon" },
+      { label: "Status", value: "Live, private" },
+    ],
+    technologies: [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "PostgreSQL",
+      "Neon",
+      "Google APIs",
+      "Web Push",
+      "Vitest",
+    ],
+    features: [
+      "Several Google accounts under one sign-in, each with its own encrypted token and sync state",
+      "Tasks ranked by due date, effort, marks and pins, with the reason shown",
+      "Free calendar gaps found and proposed as study blocks, saved only after approval",
+      "Mail sorting that learns from corrections, with unclear mail kept for review",
+    ],
+    images: [
+      {
+        src: "/images/orion/today.jpg",
+        alt: "Orion’s Today page in demo mode: what to do next, overdue and coming tasks, and a timeline with suggested study time to approve",
+        width: 1600,
+        height: 900,
+        label: "Today",
+      },
+    ],
+    repoPrivate: true,
+    visualType: "orion",
+  },
+  {
+    id: "touchbar",
+    number: "08",
+    title: "TOUCHBAR",
+    category: "Native Mac App / Utility",
+    tagline: "Trackpad edges as volume and brightness sliders",
+    overview:
+      "A Mac menu bar app that turns the edges and corners of the trackpad into sliders for volume, brightness and media, with a Liquid Glass display and haptic ticks. Native Swift, with no third-party code and no network access.",
+    impact:
+      "The cursor stays still while a finger slides along an edge, palms and two-finger scrolling are ignored, and hardware writes run off the main thread so the level follows the finger. Open source under a free licence, with nothing sent anywhere.",
+    facts: [
+      { label: "Role", value: "Solo Build" },
+      { label: "Platform", value: "macOS 14+" },
+      { label: "Status", value: "Open source" },
+    ],
+    technologies: [
+      "Swift 6",
+      "SwiftUI",
+      "AppKit",
+      "CoreAudio",
+      "Liquid Glass",
+    ],
+    features: [
+      "Edge sliders and corner swipes for volume, brightness, keyboard light and tracks",
+      "Double-tap shortcuts on all four corners",
+      "A live map of the trackpad in Settings to test and edit each zone",
+      "Three display styles, haptic strength, presets, and import or export as JSON",
+    ],
+    images: [
+      {
+        src: "/images/touchbar/blueprint.jpg",
+        alt: "Blueprint drawing of TouchBar: a trackpad with slide zones on its edges and the volume level shown above it",
+        width: 1600,
+        height: 900,
+        label: "Blueprint",
+      },
+    ],
+    github: "https://github.com/sofiyandev56-spec/TouchBar",
+    visualType: "touchbar",
+  },
+  {
     id: "unfold",
-    number: "05",
+    number: "09",
     title: "UNFOLD",
     category: "Native iOS App / Apple Intelligence",
     tagline: "A learning arcade for iPhone Duo",
@@ -219,7 +397,7 @@ export const projects: Project[] = [
   },
   {
     id: "programmer-corner",
-    number: "06",
+    number: "10",
     title: "PROGRAMMER CORNER",
     category: "Native iOS App / Learning",
     tagline: "A SwiftUI app for learning Swift",
@@ -246,8 +424,49 @@ export const projects: Project[] = [
     visualType: "programmer-corner",
   },
   {
+    id: "liquid-glass-skill",
+    number: "11",
+    title: "LIQUID GLASS SKILL",
+    category: "Open Source / Design System / AI Agents",
+    tagline: "Teaches AI agents to design in Liquid Glass",
+    overview:
+      "An open-source skill that teaches AI coding agents to build in Apple’s Liquid Glass style, with kits for websites, PDFs and slides, exact design tokens, and a checker for generic AI-made design. It builds on three MIT-licensed projects, credited in the repo.",
+    impact:
+      "An agent reads one file and gets tested kits instead of researching the style again for each project. I use it for my own sites, notes and slides. Version 2 merges in work by Emil Kowalski, dickwu and zerowing, all under the MIT licence.",
+    facts: [
+      { label: "Role", value: "Author" },
+      { label: "Licence", value: "MIT" },
+      { label: "Status", value: "Open source" },
+    ],
+    technologies: [
+      "CSS",
+      "JavaScript",
+      "WebGL",
+      "Node.js",
+      "Swift",
+      "Markdown",
+    ],
+    features: [
+      "A framework-free web kit: glass bars, cards, switches, sliders and a theme switch",
+      "Markdown to PDF notes, and an outline to an editable PowerPoint deck",
+      "Exact iOS 26 colours, materials, type scales, radii and springs",
+      "Checkers for contrast and for the common signs of AI-made design",
+    ],
+    images: [
+      {
+        src: "/images/liquid-glass/web-kit.jpg",
+        alt: "The skill’s web kit demo: glass toolbar and tab bar over frosted cards, switches and a slider",
+        width: 1600,
+        height: 900,
+        label: "Web kit",
+      },
+    ],
+    github: "https://github.com/sofiyandev56-spec/liquid-glass-design-skill",
+    visualType: "liquid-glass-skill",
+  },
+  {
     id: "happynest-clinic",
-    number: "07",
+    number: "12",
     title: "HAPPYNEST CLINIC",
     category: "Full-Stack Web App / Healthcare",
     tagline: "Pediatric Clinic Booking & Patient Management System",
@@ -285,7 +504,7 @@ export const projects: Project[] = [
   },
   {
     id: "skilltrace",
-    number: "08",
+    number: "13",
     title: "SKILLTRACE",
     category: "GovTech / Full-Stack / Data Integrity",
     tagline: "Skilling-outcomes tracking for government training programmes",
@@ -346,8 +565,211 @@ export const projects: Project[] = [
     visualType: "skilltrace",
   },
   {
+    id: "rto-simulator",
+    number: "14",
+    title: "RTO TRACK SIMULATOR",
+    category: "3D Simulator / Vehicle Physics",
+    tagline: "The Gujarat driving test on a physics engine",
+    overview:
+      "A second simulator of the Gujarat driving test, this time on a full physics engine. Rapier drives the chassis and suspension of three automatic cars, the cockpit has three live mirrors, and a rule engine marks each exam run pass or fail. Unofficial.",
+    impact:
+      "Each car has its own mass, wheelbase, turning circle and centre of gravity, with published figures and engineering estimates labelled apart. An exam run ends in a report that lists each mistake with its time. It is unofficial and made for practice.",
+    facts: [
+      { label: "Role", value: "Solo Build" },
+      { label: "Physics", value: "Rapier 3D" },
+      { label: "Status", value: "On GitHub" },
+    ],
+    technologies: [
+      "TypeScript",
+      "React",
+      "Three.js",
+      "React Three Fiber",
+      "Rapier",
+      "Zustand",
+      "Tailwind CSS",
+      "Vitest",
+    ],
+    features: [
+      "Rigid-body chassis with ray-cast suspension and Ackermann steering",
+      "Six stations, from the entry gate through the slope, parking, figure 8 and reverse S to the exit",
+      "Three mirrors rendered live, an instrument cluster and a moving gear lever",
+      "Tests that drive the physics without a screen",
+    ],
+    images: [
+      {
+        src: "/images/rto-simulator/cockpit.jpg",
+        alt: "The simulator’s cockpit view: steering wheel, live instruments and mirrors, with coaching for the first station",
+        width: 1600,
+        height: 900,
+        label: "Cockpit",
+      },
+    ],
+    github: "https://github.com/sofiyandev56-spec/gujarat-rto-adtt-simulator",
+    visualType: "rto-simulator",
+  },
+  {
+    id: "professor",
+    number: "15",
+    title: "PROFESSOR",
+    category: "AI Web App / Planning / Prototype",
+    tagline: "An AI strategist that attacks its own plan",
+    overview:
+      "An AI planner that interviews you about a goal, drafts a plan in phases, attacks its own plan, fixes the weak points, and writes a fallback for the steps that can fail. It runs on the open-weight gpt-oss-120b, held to strict JSON schemas.",
+    impact:
+      "Each stage is one model call that must return an exact shape, so the interface never has to guess at the answer. When something goes wrong in real life, you file a field report and it re-plans around what happened. It runs locally with a free API key.",
+    facts: [
+      { label: "Role", value: "Solo Build" },
+      { label: "Model", value: "gpt-oss-120b" },
+      { label: "Status", value: "Prototype" },
+    ],
+    technologies: [
+      "TypeScript",
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Zod",
+      "NVIDIA API",
+    ],
+    features: [
+      "Five stages: interview, draft, critique, revise and re-plan",
+      "The model’s reasoning streamed to the screen while it works",
+      "Strict JSON Schema output, checked with schemas shared by the server and the interface",
+      "Works with any OpenAI-compatible model, including one on your own computer",
+    ],
+    images: [
+      {
+        src: "/images/professor/plan.jpg",
+        alt: "Professor’s example plan, “Operation Lisbon”, with tabs for the operation, opposition, risks and field reports",
+        width: 1600,
+        height: 900,
+        label: "Example plan",
+      },
+    ],
+    repoPrivate: true,
+    visualType: "professor",
+  },
+  {
+    id: "shaikh-os",
+    number: "16",
+    title: "SHAIKH OS",
+    category: "Android App / Security / Prototype",
+    tagline: "A second, locked space on one phone",
+    overview:
+      "An Android app that gives one phone a second, locked space. It sets up a separate work profile with its own apps and home screen, and pauses them behind a PIN checked with a hardware-backed key. A working prototype on a Galaxy S23 FE.",
+    impact:
+      "It began with a feasibility study of what Android really allows an app to do, and a written threat model that states what the lock does not protect against. It needs no root: Android itself keeps the two spaces apart.",
+    facts: [
+      { label: "Role", value: "Solo Build" },
+      { label: "Platform", value: "Android" },
+      { label: "Status", value: "Prototype" },
+    ],
+    technologies: [
+      "Kotlin",
+      "Jetpack Compose",
+      "Android Keystore",
+      "Work Profiles",
+    ],
+    features: [
+      "A separate Android work profile with its own apps, data and home screen",
+      "A PIN stretched 600,000 times and tied to a key that cannot leave the phone’s hardware",
+      "Growing delays after wrong tries, which survive a restart",
+      "Locks itself when the screen turns off and when the phone starts",
+    ],
+    images: [
+      {
+        src: "/images/shaikh-os/blueprint.jpg",
+        alt: "Blueprint drawing of Shaikh OS: a phone holding a second, locked space with a ring and a keypad",
+        width: 1600,
+        height: 900,
+        label: "Blueprint",
+      },
+    ],
+    github: "https://github.com/sofiyandev56-spec/Shaikh-OS",
+    visualType: "shaikh-os",
+  },
+  {
+    id: "comeback-arc",
+    number: "17",
+    title: "COMEBACK ARC",
+    category: "Android App / Productivity",
+    tagline: "A semester timetable that keeps score",
+    overview:
+      "An Android app I built to run my own semester: a timetable you tick off, a daily score, streaks, reminders, and one win and one fix to close each day. It works offline, and everything stays on the phone.",
+    impact:
+      "Key blocks count more than light ones, and a day at 70% or more keeps the streak. The plan changes with the part of the semester, from normal weeks to exams and holidays, and the app has no internet permission at all.",
+    facts: [
+      { label: "Role", value: "Solo Build" },
+      { label: "Platform", value: "Android" },
+      { label: "Year", value: "2026" },
+    ],
+    technologies: [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Java",
+      "Android WebView",
+    ],
+    features: [
+      "Day plans for home, library, travel, exam and holiday days",
+      "A weighted daily score and a streak",
+      "Exact reminders that survive a restart",
+      "Backup and restore, with nothing leaving the phone",
+    ],
+    images: [
+      {
+        src: "/images/comeback-arc/blueprint.jpg",
+        alt: "Blueprint drawing of Comeback Arc: a phone with the day’s score, a streak and timetable blocks to tick off",
+        width: 1600,
+        height: 900,
+        label: "Blueprint",
+      },
+    ],
+    github: "https://github.com/sofiyandev56-spec/ComebackArc",
+    visualType: "comeback-arc",
+  },
+  {
+    id: "campus-wifi",
+    number: "18",
+    title: "CAMPUS WI-FI",
+    category: "Native Mac App / Networking",
+    tagline: "Says which part of the Wi-Fi is broken",
+    overview:
+      "A Mac menu bar app that says in plain language why the college Wi-Fi isn’t working: the radio, the network, the internet or the sign-in page. It uses about 16 MB of memory and next to no processor time when idle.",
+    impact:
+      "It checks when the network changes, after sleep and when the menu opens, and slows down when all is well. One click copies a report for the IT desk. It only watches and explains: it never signs in or stores a password for you.",
+    facts: [
+      { label: "Role", value: "Solo Build" },
+      { label: "Platform", value: "macOS 14+" },
+      { label: "Tests", value: "43" },
+    ],
+    technologies: [
+      "Swift 6",
+      "AppKit",
+      "CoreWLAN",
+      "Network.framework",
+      "Swift Testing",
+    ],
+    features: [
+      "Four checks: Wi-Fi radio, network, internet and sign-in page",
+      "A clear verdict with what to do next",
+      "Hints for a VPN, a weak signal or intercepted traffic",
+      "About 16 MB of memory, measured on a MacBook Air M4",
+    ],
+    images: [
+      {
+        src: "/images/campus-wifi/blueprint.jpg",
+        alt: "Blueprint drawing of Campus Wi-Fi: a menu bar panel with four checks, the last one failing",
+        width: 1600,
+        height: 900,
+        label: "Blueprint",
+      },
+    ],
+    repoPrivate: true,
+    visualType: "campus-wifi",
+  },
+  {
     id: "star-portfolio",
-    number: "09",
+    number: "19",
     title: "STAR PORTFOLIO",
     category: "Portfolio / WebGL / Motion Design",
     tagline: "A star-guided scroll portfolio",
@@ -375,7 +797,7 @@ export const projects: Project[] = [
   },
   {
     id: "modern-portfolio",
-    number: "10",
+    number: "20",
     title: "3D MODEL PORTFOLIO",
     category: "Portfolio / 3D Web / Motion Design",
     tagline: "This site — my first portfolio",
@@ -412,8 +834,48 @@ export const projects: Project[] = [
     visualType: "portfolio",
   },
   {
+    id: "student-portfolios",
+    number: "21",
+    title: "STUDENT PORTFOLIOS",
+    category: "Websites / WebGL / For Fellow Students",
+    tagline: "Six portfolios for fellow students",
+    overview:
+      "Six portfolio sites I built for fellow students at Karnavati University: five on my Star design and one on my 3D Model design, each with its owner’s own story, projects and links. All six are live.",
+    impact:
+      "Each site keeps its owner’s words, projects and links in data files, apart from the design, and runs on Vercel under its owner’s name.",
+    facts: [
+      { label: "Role", value: "Design & build" },
+      { label: "Sites", value: "6" },
+      { label: "Status", value: "Live" },
+    ],
+    technologies: [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "Three.js",
+      "GSAP",
+      "Lenis",
+      "Tailwind CSS",
+    ],
+    features: [
+      "Five sites on the Star design and one on the 3D Model design",
+      "Their own projects, education and achievements on each site",
+      "The scroll-driven 3D scenes of my own sites, carried over",
+    ],
+    images: [
+      {
+        src: "/images/student-portfolios/blueprint.jpg",
+        alt: "Blueprint drawing of six small browser windows, five with a star and one with a 3D solid",
+        width: 1600,
+        height: 900,
+        label: "Blueprint",
+      },
+    ],
+    visualType: "student-portfolios",
+  },
+  {
     id: "oil-grader",
-    number: "11",
+    number: "22",
     title: "OIL GRADER",
     category: "IoT / ESP32 / Team Project",
     tagline: "Used cooking oil, graded in 30 seconds",
